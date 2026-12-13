@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="GestaoEscolar.Api/GestaoEscolar.Api.csproj" />
+  <Project Path="GestaoEscolar.Aplicacao/GestaoEscolar.Aplicacao.csproj" />
+  <Project Path="GestaoEscolar.Dominio/GestaoEscolar.Dominio.csproj" />
+  <Project Path="GestaoEscolar.Infraestrutura/GestaoEscolar.Infraestrutura.csproj" />
+</Solution>

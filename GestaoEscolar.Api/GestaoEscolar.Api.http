@@ -1,0 +1,99 @@
+@GestaoEscolar.Api_HostAddress = http://localhost:5103
+
+GET {{GestaoEscolar.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+
+
+
+
+### Turmas
+
+POST {{GestaoEscolar.Api_HostAddress}}/api/turmas
+Content-Type: application/json
+{
+  "nome": "",
+  "anoLetivo": 2026
+}
+
+###
+
+GET {{GestaoEscolar.Api_HostAddress}}/api/turmas/c2cd55b6-ede8-486f-b40b-32b67d2fe324
+Accept: application/json
+
+###
+
+GET {{GestaoEscolar.Api_HostAddress}}/api/turmas
+Accept: application/json
+
+###
+
+POST {{GestaoEscolar.Api_HostAddress}}/api/turmas/c2cd55b6-ede8-486f-b40b-32b67d2fe324/ofertas
+Content-Type: application/json
+{
+  "disciplinaId": "6fbfb320-24e0-45d6-94d4-a507db629b7c"
+}
+
+
+### Discplinas
+
+# @name criarDisciplina
+POST {{GestaoEscolar.Api_HostAddress}}/api/disciplinas
+Content-Type: application/json
+{
+  "nome": "Matemática",
+  "modalidade": 2
+}
+
+###
+
+GET {{GestaoEscolar.Api_HostAddress}}/api/disciplinas
+Accept: application/json
+
+###
+
+GET {{GestaoEscolar.Api_HostAddress}}/api/disciplinas/{{criarDisciplina.response.body.$.id}}
+Accept: application/json
+
+### Usuarios
+# @name cadastrarAna
+POST {{GestaoEscolar.Api_HostAddress}}/api/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Ana",
+  "email": "ana@example.com",
+  "perfilInicial": 3,
+  "segundoPerfil": 4
+}
+
+###
+
+GET {{GestaoEscolar.Api_HostAddress}}/api/usuarios/{{cadastrarAna.response.body.$.id}}
+
+###
+
+@turmaTitular = c2cd55b6-ede8-486f-b40b-32b67d2fe324
+@disciplinaTitular = 6fbfb320-24e0-45d6-94d4-a507db629b7c
+@professorTitular = 0875f3c9-8b9a-4b30-af48-0b7392b962b3
+
+### Atribuir Ana como titular
+PUT {{GestaoEscolar.Api_HostAddress}}/api/turmas/{{turmaTitular}}/ofertas/{{disciplinaTitular}}/professor-titular
+Content-Type: application/json
+
+{
+  "professorId": "{{professorTitular}}"
+}
+
+### Consultar a oferta em outra requisição
+GET {{GestaoEscolar.Api_HostAddress}}/api/turmas/{{turmaTitular}}/ofertas/{{disciplinaTitular}}
+
+### Criar prova na oferta da Ana
+POST {{GestaoEscolar.Api_HostAddress}}/api/turmas/{{turmaTitular}}/ofertas/{{disciplinaTitular}}/avaliacoes
+Content-Type: application/json
+
+{
+  "titulo": "Prova 3",
+  "categoria": 1,
+  "bimestre": 1
+}
